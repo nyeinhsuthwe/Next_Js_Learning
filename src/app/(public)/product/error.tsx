@@ -1,0 +1,11 @@
+"use clients";
+
+export default function Error({error, reset}: {error: Error, reset: ()=>void}) {
+    return (
+        <div>
+            <h2>Something went wrong! We got </h2>
+            <p>{ error.message}</p>
+            <button onClick={()=> reset()}>Try Again</button>
+        </div>
+    )
+}
