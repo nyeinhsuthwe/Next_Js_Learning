@@ -1,14 +1,23 @@
 import Link from "next/link";
 import { foods } from "../foods";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 
 type Props = {
     params: Promise<{ id: string }>;
 };
 
 
+export default function ProductDetail({params}:Props){
+    return(
+        <Suspense>
+            <ProductDetailPage params={params}/>
+        </Suspense>
+    )
+}
 
-export default async function ProductDetailPage({ params }: Props) {
+
+async function ProductDetailPage({ params }: Props) {
     const { id } = await params;
     const product = foods.find((food) => String(food.id) === id);
 
