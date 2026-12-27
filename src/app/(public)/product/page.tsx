@@ -15,9 +15,12 @@ export default function Product() {
                                     <p>{food.name}</p>
                                     <p>Price - {food.price} ks</p>
                                     <p>Stock - {food.stock}</p>
-                                    <Link href={`/product/${food.id}`} className="inline-block text-white bg-green-500 px-3 py-2 rounded mt-4">
+                                    <div className="flex gap-3">
+                                        <Link href={`/product/${food.id}`} className="inline-block text-white bg-green-500 px-3 py-2 rounded mt-4">
                                         View Detail
                                     </Link>
+                                    <Link href={`/product/preview/${food.id}`} className="inline-block text-white bg-green-500 px-3 py-2 rounded mt-4">Product Preview</Link>
+                                    </div>
                                 </div>
                             </div>
 
