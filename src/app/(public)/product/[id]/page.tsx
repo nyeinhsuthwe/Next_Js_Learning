@@ -1,5 +1,7 @@
+import ProductInfo from "@/components/ProductInfo";
+import ProductModal from "@/components/ProductModal";
+import { getProductById } from "@/app/lib/product";
 import Link from "next/link";
-import { foods } from "../foods";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
@@ -10,7 +12,7 @@ type Props = {
 
 export default function ProductDetail({params}:Props){
     return(
-        <Suspense>
+        <Suspense fallback={<p className="mt-7 text-center">Loading product...</p>}>
             <ProductDetailPage params={params}/>
         </Suspense>
     )
@@ -19,16 +21,15 @@ export default function ProductDetail({params}:Props){
 
 async function ProductDetailPage({ params }: Props) {
     const { id } = await params;
-    const product = foods.find((food) => String(food.id) === id);
-
-    if (!product) {
-        notFound();
-    }
-
+    const product = getProductById(id);
+    if (!product) notFound();
+    
     return (
         <div className="text-gray-500 flex flex-col justify-center items-center mt-7">
-            <h1>Product Detail</h1>
-            <p>Product ID: {product.id}</p>
+            <h1 className="text-2xl font-bold">{product.name} Detail</h1>
+            <ProductModal key={product.id} productName={product.name}>
+                <ProductInfo product={product} />
+            </ProductModal>
 
             <Link href="/product">
                 Back to Products
