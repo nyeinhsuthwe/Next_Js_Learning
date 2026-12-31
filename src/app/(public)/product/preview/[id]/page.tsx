@@ -17,7 +17,7 @@ export default function PreviewPage({ params }: Props) {
 
 async function ProductPreview({ params }: Props) {
     const { id } = await params;
-    const product = getProductById(id)
+    const product = await getProductById(id)
     if (!product) {
         notFound();
     }
@@ -25,7 +25,7 @@ async function ProductPreview({ params }: Props) {
         <div className="text-green-500 flex justify-center items-center mt-7">
             <div>
                 <h1>Product Review</h1>
-                <p>{product.name}</p>
+                <p>{product.title}</p>
                 <p>{product.price}</p>
                 <p>{product.stock}</p>
                 <FavBtn />

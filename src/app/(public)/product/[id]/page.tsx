@@ -21,13 +21,13 @@ export default function ProductDetail({params}:Props){
 
 async function ProductDetailPage({ params }: Props) {
     const { id } = await params;
-    const product = getProductById(id);
+    const product = await getProductById(id);
     if (!product) notFound();
     
     return (
         <div className="text-gray-500 flex flex-col justify-center items-center mt-7">
-            <h1 className="text-2xl font-bold">{product.name} Detail</h1>
-            <ProductModal key={product.id} productName={product.name}>
+            <h1 className="text-2xl font-bold">{product.title} Detail</h1>
+            <ProductModal key={product.id} productName={product.title}>
                 <ProductInfo product={product} />
             </ProductModal>
 

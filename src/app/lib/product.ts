@@ -1,8 +1,26 @@
-import 'server-only'
-import { foods } from '../(public)/product/foods'
+import type { Product, ProductsResponse } from '../types/product'
 
-export type Product = (typeof foods)[number]
+export async function getProducts(): Promise<Product[]> {
+    const response = await fetch('https://dummyjson.com/products')
 
-export function getProductById( id : string) {
-    return foods.find((food)=>String(food.id)===id)
+    if (!response.ok) {
+        throw new Error(`Failed to fetch products: ${response.status} ${response.statusText}`)
+    }
+
+    const data: ProductsResponse = await response.json()
+    return data.products
+}
+
+export async function getProductById(id: string): Promise<Product | undefined> {
+    if (!/^[1-9]\d*$/.test(id)) return undefined
+
+    const response = await fetch(`https://dummyjson.com/products/${id}`)
+
+    if (response.status === 404) return undefined
+
+    if (!response.ok) {
+        throw new Error(`Failed to fetch product: ${response.status} ${response.statusText}`)
+    }
+
+    return response.json()
 }
