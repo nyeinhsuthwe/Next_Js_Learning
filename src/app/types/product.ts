@@ -44,3 +44,6 @@ export type ProductsResponse = {
     skip: number
     limit: number
 }
+
+
+export type Category = string[]

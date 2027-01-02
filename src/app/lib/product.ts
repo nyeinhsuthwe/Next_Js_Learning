@@ -1,4 +1,4 @@
-import type { Product, ProductsResponse } from '../types/product'
+import type { Category, Product, ProductsResponse } from '../types/product'
 
 export async function getProducts(): Promise<Product[]> {
     const response = await fetch('https://dummyjson.com/products')
@@ -23,4 +23,14 @@ export async function getProductById(id: string): Promise<Product | undefined> {
     }
 
     return response.json()
+}
+
+
+export async function getProductCategories(): Promise<Category> {
+    const response = await fetch('https://dummyjson.com/products/category-list')
+    if (response.ok) {
+        return response.json()
+    }else {
+        throw new Error(`Failed to fetch product categories: ${response.status} ${response.statusText}`)
+    }
 }

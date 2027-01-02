@@ -1,49 +1,30 @@
-import Link from "next/link"
-import { getProducts } from "@/app/lib/product"
 import { Suspense } from "react"
+import Category from "@/components/Category"
+import ProductList from "@/components/ProductList"
 
 export default function Product() {
     return (
         <div>
-            <h1 className="text-center text-4xl font-bold text-gray-500 mt-7">Our Products</h1>
-            <Suspense fallback={<p className="mt-7 text-center">Loading products...</p>}>
+            <h1 className="text-center text-4xl font-bold text-gray-500 mt-7">
+                Our Products
+            </h1>
+
+            <Suspense fallback={
+                <p className="mt-7 text-center">
+                    Loading categories...
+                </p>
+            }>
+                <Category />
+            </Suspense>
+
+            <Suspense fallback={
+                <p className="mt-7 text-center">
+                    Loading products...
+                </p>
+            }>
                 <ProductList />
             </Suspense>
         </div>
     )
 }
 
-async function ProductList() {
-    const products = await getProducts()
-    if (products.length === 0) {
-        return (
-            <p className="text-center mt-7">
-                No products available.
-            </p>
-        )
-    }
-
-
-    return (
-        <div className="flex flex-wrap gap-3 justify-center mt-7">
-            {
-                products.map((food) => (
-                    <div key={food.id} className="w-70 h-50 text-gray-500 items-center justify-center flex border border-green-500">
-                        <div>
-                            <p>{food.title}</p>
-                            <p>Price - {food.price} ks</p>
-                            <p>Stock - {food.stock}</p>
-                            <div className="flex gap-3">
-                                <Link href={`/product/${food.id}`} className="inline-block text-white bg-green-500 px-3 py-2 rounded mt-4">
-                                    View Detail
-                                </Link>
-                                <Link href={`/product/preview/${food.id}`} className="inline-block text-white bg-green-500 px-3 py-2 rounded mt-4">Product Preview</Link>
-                            </div>
-                        </div>
-                    </div>
-
-                ))
-            }
-        </div>
-    )
-}
